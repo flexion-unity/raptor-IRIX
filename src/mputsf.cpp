@@ -39,7 +39,7 @@ TSF_Init(
     OutputAudioSpec.freq = 44100;
     OutputAudioSpec.format = AUDIO_S16SYS;
     OutputAudioSpec.channels = 2;
-    OutputAudioSpec.samples = 512;
+    OutputAudioSpec.samples = AUDIO_BUFFERSIZE;
     OutputAudioSpec.callback = AudioCallback;
     
     char fn[128];

@@ -289,17 +289,19 @@ GFX_FadeOut(
         if (GFX_GetFrameCount() - now != loop)
         {
             loop = GFX_GetFrameCount() - now;
-            
+
             for (i = 0; i < 256; i++)
             {
                 pal2[i * 3 + 0] = loop * (red - pal1[i * 3 + 0]) / steps + pal1[i * 3 + 0];
                 pal2[i * 3 + 1] = loop * (green - pal1[i * 3 + 1]) / steps + pal1[i * 3 + 1];
                 pal2[i * 3 + 2] = loop * (blue - pal1[i * 3 + 2]) / steps + pal1[i * 3 + 2];
             }
-            
+
             GFX_SetPalette(pal2, 0);
             I_FinishUpdate();
         }
+        else
+            SDL_Delay(1);
     }
     
     for (loop = 0; loop < 256; loop++)
@@ -337,15 +339,17 @@ GFX_FadeIn(
         if (GFX_GetFrameCount() - now != loop)
         {
             loop = GFX_GetFrameCount() - now;
-            
+
             for (i = 0; i < 768; i++)
             {
                 pal2[i] = loop * (palette[i] - pal1[i]) / steps + pal1[i];
             }
-            
+
             GFX_SetPalette(pal2, 0);
             I_FinishUpdate();
         }
+        else
+            SDL_Delay(1);
     }
 
     GFX_SetPalette(palette, 0);
@@ -1301,8 +1305,7 @@ GFX_WaitUpdate(
     for (loop = 0; loop < get_count; loop++)
     {
         while (now == GFX_GetFrameCount())
-        {
-        }
+            SDL_Delay(1);
         now = GFX_GetFrameCount();
     }
     
@@ -1337,6 +1340,7 @@ GFX_DisplayUpdate(
     
     while (hold == framecount)
     {
+        SDL_Delay(1);
         GFX_UpdateTimer();
     }
     

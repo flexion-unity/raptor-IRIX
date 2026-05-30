@@ -627,7 +627,11 @@ WIN_AskExit(
     void
 )
 {
+#ifdef __sgi
+    if (WIN_AskBool("EXIT TO IRIX"))
+#else
     if (WIN_AskBool("EXIT TO DOS"))
+#endif
     {
         SND_FadeOutSong();
         

@@ -392,6 +392,8 @@ GLB_InitSystem(
 	
 	if ((p = strrchr(exePath, '\\')) != NULL)
 		*(p + 1) = '\0';
+	else if ((p = strrchr(exePath, '/')) != NULL)
+		*(p + 1) = '\0';
 
 	num_glbs = innum;
 	ASSERT(num_glbs >= 1 && num_glbs <= MAX_GLB_FILES);

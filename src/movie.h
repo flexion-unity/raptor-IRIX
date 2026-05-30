@@ -24,13 +24,15 @@ typedef enum
     S_STOP
 }SONGOPTS;
 
-typedef struct 
+#pragma pack(push, 1)
+typedef struct
 {
     unsigned short opt;
     unsigned short fill;
     unsigned short offset;
     unsigned short length;
 }ANIMLINE;
+#pragma pack(pop)
 
 typedef struct
 {

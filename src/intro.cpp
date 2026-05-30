@@ -1,4 +1,5 @@
 #include <string.h>
+#include "SDL.h"
 #include "common.h"
 #include "rap.h"
 #include "i_video.h"
@@ -769,13 +770,12 @@ INTRO_Taiwan(
         if (IMS_IsAck())
             break;
         while (GFX_GetFrameCount() - local_cnt < 4)
-        {
-        }
+            SDL_Delay(1);
         I_GetNeedResize(false);
     }
-    
+
     GFX_FadeOut(0, 0, 0, 63);
-    
+
     GLB_FreeItem(FILE130_TAIPAL_DAT);
     GLB_FreeItem(FILE12f_TAIWARN_PIC);
 }
@@ -816,11 +816,10 @@ INTRO_Credits(
         if (IMS_IsAck())
             break;
         while (GFX_GetFrameCount() - local_cnt < 4)
-        {
-        }
+            SDL_Delay(1);
         I_GetNeedResize(false);
     }
-    
+
     if (bday_num != -1 && dig_flag)
     {
         while (SND_IsPatchPlaying(FX_THEME)) {
@@ -871,13 +870,12 @@ INTRO_Credits(
             break;
         local_cnt = GFX_GetFrameCount();
         while (GFX_GetFrameCount() - local_cnt < 3)
-        {
-        }
+            SDL_Delay(1);
         I_GetNeedResize(false);
     }
-    
+
     GFX_FadeOut(0, 0, 0, 63);
-    
+
     memset(displaybuffer, 0, 64000);
     GFX_MarkUpdate(0, 0, 320, 200);
     GFX_DisplayUpdate();

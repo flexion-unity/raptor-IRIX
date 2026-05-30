@@ -949,7 +949,7 @@ RAP_InitLoadSave(
     void
 )
 {
-#if _WIN32 || __linux__ || __APPLE__
+#if _WIN32 || __linux__ || __APPLE__ || __sgi
     char* gethome;
 
     #if __ANDROID__
@@ -1019,7 +1019,7 @@ RAP_InitLoadSave(
         strcpy(g_setup_ini, "SETUP.INI");
 
     return cdpath;
-#endif // _WIN32 || __linux__ || __APPLE__
+#endif // _WIN32 || __linux__ || __APPLE__ || __sgi
 }
 
 /***************************************************************************

@@ -34,6 +34,7 @@ typedef enum
 #define CLIP_YTOP      8
 #define CLIP_YBOTTOM   16
 
+#pragma pack(push, 1)
 typedef struct
 {
     GFX_TYPE type;          // type of picture
@@ -50,6 +51,7 @@ typedef struct
     int offset;             // OFFSET FROM X, Y
     int length;             // LENGTH OF LINE
 }GFX_SPRITE;
+#pragma pack(pop)
 
 typedef struct
 {

@@ -183,7 +183,7 @@ void GetSetupSettings(void)
 /////////////////////////////////////////////Get Setup.ini/////////////////////////////////////////////////////////////////////
 const char* RAP_DataPath(void)
 {
-#if _WIN32 || __linux__ || __APPLE__
+#if _WIN32 || __linux__ || __APPLE__ || __sgi
 	char* gethome;
 	char g_setup_pathlc[PATH_MAX];
 
@@ -220,7 +220,7 @@ const char* RAP_DataPath(void)
 		strcpy(g_setup_path, "SETUP.INI");
 
 	return g_data_path;
-#endif // _WIN32 || __linux__ || __APPLE__
+#endif // _WIN32 || __linux__ || __APPLE__ || __sgi
 }
 
 const char* RAP_GetSetupPath(void)

@@ -18,6 +18,11 @@ struct musdevice_t {
 extern musdevice_t mus_device_opl, mus_device_winmm, mus_device_tsf, mus_device_alsa, mus_device_corea, mus_device_corem;
 extern musdevice_t *music_device;
 
+#ifdef __sgi
+#define AUDIO_BUFFERSIZE 2048
+#else
+#define AUDIO_BUFFERSIZE 512
+#endif
 
 int MUS_Init(int card, int option);
 void MUS_DeInit(void);

@@ -139,7 +139,9 @@ GetJoyButtonMapping(
 		{
 		case SDL_CONTROLLER_TYPE_PS3:
 		case SDL_CONTROLLER_TYPE_PS4:
+#if SDL_VERSION_ATLEAST(2, 0, 14)
 		case SDL_CONTROLLER_TYPE_PS5:
+#endif
 			AButtonconvert = 0;
 			BButtonconvert = 1;
 			XButtonconvert = 3;

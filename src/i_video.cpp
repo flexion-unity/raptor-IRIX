@@ -21,7 +21,10 @@
 #include <cstring>
 #include <climits>
 #include "SDL.h"
+#ifndef __sgi
+// when using SGUG-RSE, don't use SDL2-GL due to problems with the GL implementation on that platform
 #include "SDL_opengl.h"
+#endif
 
 #ifdef _WIN32
 #ifndef WIN32_LEAN_AND_MEAN

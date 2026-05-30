@@ -30,6 +30,15 @@
 #define strdup _strdup
 #endif
 
+#ifdef __sgi
+static size_t strnlen(const char *s, size_t maxlen)
+{
+    size_t i;
+    for (i = 0; i < maxlen && s[i]; i++);
+    return i;
+}
+#endif
+
 extern txt_widget_class_t txt_inputbox_class;
 extern txt_widget_class_t txt_int_inputbox_class;
 

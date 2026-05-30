@@ -231,7 +231,6 @@ ShutDown(
     IPT_CloJoy();                                    //Close Joystick
     SWD_End();
     SDL_Quit();
-    
     free(g_highmem);
 }
 
@@ -1109,8 +1108,7 @@ Do_Game(
         RAP_DisplayStats();
         
         while (GFX_GetFrameCount() - local_cnt < 3)
-        {
-        }
+            SDL_Delay(1);
         
         local_cnt = GFX_GetFrameCount();
         
@@ -1274,7 +1272,7 @@ main(
 
     RAP_InitLoadSave();
     
-#if _WIN32 || __linux__ || __APPLE__
+#if _WIN32 || __linux__ || __APPLE__ || __sgi
     if (access(RAP_SetupFilename(), 0))
     {
         INI_InitPreference(RAP_SetupFilename());
@@ -1288,7 +1286,7 @@ main(
             "Raptor", "** You must run SETUP first! **", NULL);
         exit(0);
     }
-#endif //_WIN32 || __linux__ || __APPLE__
+#endif //_WIN32 || __linux__ || __APPLE__ || __sgi
 
     godmode = 0;
 
@@ -1460,11 +1458,11 @@ main(
         fflush(stdout);
     }
     
-#if _WIN32 || __linux__ || __APPLE__
+#if _WIN32 || __linux__ || __APPLE__ || __sgi
     GLB_InitSystem(RAP_GetPath(), 6, 0);
 #else
     GLB_InitSystem(argv[0], 6, 0);
-#endif //_WIN32 || __linux__ || __APPLE__
+#endif //_WIN32 || __linux__ || __APPLE__ || __sgi
     
     if (reg_flag)
     {

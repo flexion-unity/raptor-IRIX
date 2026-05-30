@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "SDL.h"
 #include "i_video.h"
 #include "common.h"
 #include "ptrapi.h"
@@ -98,6 +99,7 @@ IMS_WaitTimed(
             hold = GFX_GetFrameCount();
             while (GFX_GetFrameCount() == hold)
             {
+                SDL_Delay(1);
                 I_GetNeedResize(false);
             }
             

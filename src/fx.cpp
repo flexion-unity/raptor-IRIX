@@ -96,7 +96,7 @@ SND_InitSound(
     spec.freq = fx_freq;
     spec.format = AUDIO_S16SYS;
     spec.channels = 2;
-    spec.samples = 512;
+    spec.samples = AUDIO_BUFFERSIZE; // used to be 512
     spec.callback = FX_Fill;
     spec.userdata = NULL;
 
